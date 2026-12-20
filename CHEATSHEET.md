@@ -23,10 +23,10 @@ flowchart LR
 
 | Skill | Role | LLM Calls | Key Outputs | Path |
 | :--- | :--- | :---: | :--- | :--- |
-| **`handshake-init`** | Zero-dep repo scanner. Extracts tokens, components, overrides, screens & CSS hygiene once so agents never re-crawl `src/`. | **0** | `.handshake/manifest.json`, `.handshake/rules.md`, `.handshake/footprint.json` | `.agent/skills/handshake-init/` |
-| **`handshake-build`** | Design-system-compliant UI builder & surgical QA patcher. Reads only `.handshake/` artifacts and applies exact-match patches. | Build only (0 for patch) | Compliant UI code, `.handshake/qa-autofix-history.json` | `.agent/skills/handshake-build/` |
-| **`qa-guardian-optimized`** | 3-stage Smart QA powered by `agent-browser`. Deterministic DOM/token audit → safe auto-fix → 1 minimal-context LLM review. | **0–1** | `audit-result.json`, `qa-autofix-patch.json`, element `crop-*.png`, `human-review-queue.json` | `.agent/skills/qa-guardian-optimized/` |
-| **`qa-naive-baseline`** | Unoptimized benchmark: full-page screenshots × multiple viewports + full DOM/CSS dump per check. Use only to measure ROI. | **N checks** | `naive-*.png`, `telemetry.json` baseline | `.agent/skills/qa-naive-baseline/` |
+| **`handshake-init`** | Zero-dep repo scanner. Extracts tokens, components, overrides, screens & CSS hygiene once so agents never re-crawl `src/`. | **0** | `.handshake/manifest.json`, `.handshake/rules.md`, `.handshake/footprint.json` | [skills/handshake-init/](./skills/handshake-init/SKILL.md) |
+| **`handshake-build`** | Design-system-compliant UI builder & surgical QA patcher. Reads only `.handshake/` artifacts and applies exact-match patches. | Build only (0 for patch) | Compliant UI code, `.handshake/qa-autofix-history.json` | [skills/handshake-build/](./skills/handshake-build/SKILL.md) |
+| **`qa-guardian-optimized`** | 3-stage Smart QA powered by `agent-browser`. Deterministic DOM/token audit → safe auto-fix → 1 minimal-context LLM review. | **0–1** | `audit-result.json`, `qa-autofix-patch.json`, element `crop-*.png`, `human-review-queue.json` | [skills/qa-guardian-optimized/](./skills/qa-guardian-optimized/SKILL.md) |
+| **`qa-naive-baseline`** | Unoptimized benchmark: full-page screenshots × multiple viewports + full DOM/CSS dump per check. Use only to measure ROI. | **N checks** | `naive-*.png`, `telemetry.json` baseline | [skills/qa-naive-baseline/](./skills/qa-naive-baseline/SKILL.md) |
 
 ---
 
@@ -46,8 +46,8 @@ flowchart LR
 ## 4. 5-Minute Quick Start
 
 ```bash
-# 1. Copy .agent/skills/ into your project
-cp -r .agent/skills /path/to/your-project/.agent/skills
+# 1. Copy skills/ into your project
+cp -r skills /path/to/your-project/.agent/skills
 
 # 2. Scan your repository once (0 LLM tokens)
 cd /path/to/your-project

@@ -35,9 +35,9 @@ flowchart LR
 | :--- | :--- | :--- | :---: |
 | **1. Design Intent** | Turn visual intent into explicit rules: design tokens, spacing scale, approved components, and Do/Don't constraints. | Your design tokens CSS + optional spec | 0 |
 | **2. Interactive Behavior** | Replace scattered static screens & comments with an interactive HTML mockup so humans and agents share *Visual Design + Interactive Logic + Explicit Rules*. | Interactive HTML mockup / prototype | — |
-| **3. Dev Kickoff** | Scan the repository once so the agent never re-crawls `src/` or reinvents existing components (~73%–82% smaller context). | [`handshake-init`](./.agent/skills/handshake-init/SKILL.md) (`scan-repo.mjs`) | **0** |
-| **4. Guardrail Gate** | Catch hardcoded colors, off-scale spacing, unknown tokens, and core-primitive bypasses statically before opening a browser. | [`qa-guardian-optimized`](./.agent/skills/qa-guardian-optimized/SKILL.md) (`audit-starter.mjs`) | **0** |
-| **5. Meet GuardianAngel** | Run live DOM/overflow/a11y checks via `agent-browser`, safely auto-fix unambiguous defects via `handshake-build`, and make **1 targeted vision call** only on an element crop of real-world edge cases. | [`handshake-build`](./.agent/skills/handshake-build/SKILL.md) (`apply-patch.mjs`) + [`qa-guardian-optimized`](./.agent/skills/qa-guardian-optimized/SKILL.md) | **0–1** |
+| **3. Dev Kickoff** | Scan the repository once so the agent never re-crawls `src/` or reinvents existing components (~73%–82% smaller context). | [`handshake-init`](./skills/handshake-init/SKILL.md) (`scan-repo.mjs`) | **0** |
+| **4. Guardrail Gate** | Catch hardcoded colors, off-scale spacing, unknown tokens, and core-primitive bypasses statically before opening a browser. | [`qa-guardian-optimized`](./skills/qa-guardian-optimized/SKILL.md) (`audit-starter.mjs`) | **0** |
+| **5. Meet GuardianAngel** | Run live DOM/overflow/a11y checks via `agent-browser`, safely auto-fix unambiguous defects via `handshake-build`, and make **1 targeted vision call** only on an element crop of real-world edge cases. | [`handshake-build`](./skills/handshake-build/SKILL.md) (`apply-patch.mjs`) + [`qa-guardian-optimized`](./skills/qa-guardian-optimized/SKILL.md) | **0–1** |
 | **6. Release to Production** | Review the interactive HTML Design Review Report (`.handshake/qa-visual-report.html`). **AI identifies the edge case; the designer defines the experience.** Approve & ship — or iterate. | `.handshake/qa-visual-report.html` | 0 |
 
 ---
@@ -67,13 +67,13 @@ flowchart BT
 
 Works with **React, Vue, Svelte, Next.js, Vite**, plain CSS, SCSS, CSS Modules, and Tailwind CSS variables. Requires **Node.js 18+** (zero npm dependencies for discovery & static checks).
 
-### 1. Copy `.agent/skills/` into your project
+### 1. Copy `skills/` into your project
 ```bash
 # Antigravity / generic workspace skills:
-cp -r .agent/skills /path/to/your-project/.agent/skills
+cp -r skills /path/to/your-project/.agent/skills
 
 # Using Claude Code or Cursor?
-# cp -r .agent/skills /path/to/your-project/.claude/skills
+# cp -r skills /path/to/your-project/.claude/skills
 ```
 
 ### 2. Step 3 — Run deterministic repo discovery (0 LLM tokens)
@@ -145,7 +145,7 @@ agentic-ui-qa-kit/
 ├── README.md                                 # You are here (6 Steps entry point)
 ├── CHEATSHEET.md                             # One-page quick reference
 ├── LICENSE                                   # MIT License
-└── .agent/skills/
+└── skills/
     ├── handshake-init/                       # Step 3: deterministic repo scanner
     ├── handshake-build/                      # Context-disciplined builder + exact-match patcher
     ├── qa-guardian-optimized/                # Steps 4–5: Guardrail Gate + GuardianAngel QA
